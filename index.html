@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Agenda Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div>
+            <h1>Mi Agenda Digital</h1>
+            <p>Organiza tu tiempo y alcanza tus objetivos</p>
+        </div>
+        <button id="hoyBtn" class="boton-hoy">Hoy</button>
+        <div class="personalizar">
+    <label for="colorFondo">Fondo</label>
+    <input type="color" id="colorFondo" value="#f3f6fa">
+
+    <label for="colorTarjetas">Tarjetas</label>
+    <input type="color" id="colorTarjetas" value="#ffffff">
+
+    <label for="colorPrincipal">Color principal</label>
+    <input type="color" id="colorPrincipal" value="#2878a8">
+</div>
+<div class="personalizar-extra">
+
+    <label for="colorLetras">Color de las letras</label>
+    <input type="color" id="colorLetras" value="#263449">
+
+    <label for="estiloCalendario">Estilo del calendario</label>
+    <select id="estiloCalendario">
+        <option value="clasico">Clásico</option>
+        <option value="redondeado">Redondeado</option>
+        <option value="minimalista">Minimalista</option>
+        <option value="moderno">Moderno</option>
+    </select>
+
+    <label for="tamanoCalendario">Tamaño de los días</label>
+    <select id="tamanoCalendario">
+        <option value="normal">Normal</option>
+        <option value="grande">Grande</option>
+        <option value="compacto">Compacto</option>
+    </select>
+
+</div>
+<div class="personalizar">
+
+    <!-- Tus colores anteriores -->
+
+    <label for="colorEncabezado">Color del encabezado</label>
+    <input type="color" id="colorEncabezado" value="#172b4d">
+
+    <label for="modoCalendario">Vista del calendario</label>
+    <select id="modoCalendario">
+        <option value="clasico">Calendario clásico</option>
+        <option value="circular">Calendario circular</option>
+        <option value="lista">Calendario en lista</option>
+    </select>
+
+</div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="resumen">
+            <div class="tarjeta">
+                <h3>Total de actividades</h3>
+                <p id="totalTareas">0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Pendientes</h3>
+                <p id="pendientes">0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Completadas</h3>
+                <p id="completadas">0</p>
+            </div>
+        </section>
+
+        <section class="panel">
+
+            <div class="calendario">
+                <div class="calendario-cabecera">
+                    <button id="anterior">❮</button>
+                    <h2 id="mesAnio"></h2>
+                    <button id="siguiente">❯</button>
+                </div>
+
+                <div class="dias-semana">
+                    <div>Lun</div>
+                    <div>Mar</div>
+                    <div>Mié</div>
+                    <div>Jue</div>
+                    <div>Vie</div>
+                    <div>Sáb</div>
+                    <div>Dom</div>
+                </div>
+
+                <div id="diasCalendario" class="dias-calendario"></div>
+            </div>
+
+            <div class="actividades">
+                <h2>Mi agenda del día 📅</h2>
+
+                <p id="fechaSeleccionada"></p>
+
+                <form id="formulario">
+
+                    <label>Nombre de la actividad</label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        placeholder="Ej. Estudiar programación"
+                        required
+                    >
+
+                    <label>Fecha</label>
+                    <input type="date" id="fecha" required>
+
+                    <label>Hora</label>
+                    <input type="time" id="hora" required>
+
+                    <label>Categoría</label>
+                    <select id="categoria">
+                        <option value="Estudio">Estudio</option>
+                        <option value="Trabajo">Trabajo</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Ejercicio">Ejercicio</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+
+                    <label>Descripción</label>
+                    <textarea
+                        id="descripcion"
+                        placeholder="Detalles de tu actividad..."
+                    ></textarea>
+
+                    <button type="submit" class="boton-agregar">
+                        + Agregar actividad
+                    </button>
+
+                </form>
+
+                <h3>Horario de actividades</h3>
+
+                <div id="listaActividades"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Mi Agenda Digital © 2026 - Organiza tu tiempo</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

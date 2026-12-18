@@ -1,0 +1,733 @@
+
+/* =====================================
+   AGENDA PRO - DISEÑO PROFESIONAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f3f6fa;
+    color: #263449;
+    min-height: 100vh;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    background: #172b4d;
+    color: white;
+    padding: 26px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px #172b4d20;
+}
+
+.encabezado h1 {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+}
+
+.encabezado p {
+    color: #c5d2e4;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.boton-hoy {
+    background: #ffffff;
+    color: #172b4d;
+    padding: 11px 23px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.boton-hoy:hover {
+    background: #dce9f8;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor {
+    width: 92%;
+    max-width: 1400px;
+    margin: 32px auto;
+}
+
+/* RESUMEN */
+
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #e7ecf2;
+    box-shadow: 0 3px 12px #172b4d08;
+    transition: 0.2s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px #172b4d12;
+}
+
+.tarjeta h3 {
+    color: #718096;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tarjeta p {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2878a8;
+    margin-top: 12px;
+}
+
+/* PANELES */
+
+.panel {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.calendario,
+.actividades {
+    background: white;
+    padding: 26px;
+    border: 1px solid #e6ebf2;
+    border-radius: 13px;
+    box-shadow: 0 3px 14px #172b4d09;
+    min-width: 0;
+}
+
+/* CABECERA DEL CALENDARIO */
+
+.calendario-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.calendario-cabecera h2 {
+    color: #172b4d;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.calendario-cabecera button {
+    background: #edf3f9;
+    color: #2878a8;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    font-size: 17px;
+    transition: 0.2s;
+}
+
+.calendario-cabecera button:hover {
+    background: #d9e9f6;
+}
+
+/* DÍAS DE LA SEMANA */
+
+.dias-semana,
+.dias-calendario {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.dias-semana div {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #75849a;
+    padding: 12px 0;
+}
+
+/* CASILLAS DEL CALENDARIO */
+
+.dia {
+    min-height: 65px;
+    border-radius: 9px;
+    background: #f5f7fa;
+    text-align: center;
+    padding: 12px 3px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    color: #34445a;
+    transition: 0.2s;
+}
+
+.dia:hover {
+    background: #e7f1f8;
+    border-color: #b9d7e9;
+}
+
+.dia.seleccionado {
+    background: #e2eff9;
+    border: 2px solid #2878a8;
+    color: #175a85;
+    font-weight: 700;
+}
+
+.dia.hoy {
+    background: #e8f6f1;
+    color: #168566;
+    font-weight: 700;
+}
+
+.dia small {
+    display: block;
+    color: #2878a8;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+.dia.vacio {
+    background: transparent;
+    cursor: default;
+}
+
+/* ACTIVIDADES */
+
+.actividades h2 {
+    color: #172b4d;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+#fechaSeleccionada {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 22px;
+    text-transform: capitalize;
+}
+
+.actividades h3 {
+    color: #263449;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+/* FORMULARIO */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 28px;
+}
+
+form label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #40516a;
+    margin-top: 7px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #dce3ec;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #263449;
+    background: #ffffff;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2878a8;
+    box-shadow: 0 0 0 3px #2878a81a;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+/* BOTÓN AGREGAR */
+
+.boton-agregar {
+    background: #2878a8;
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    margin-top: 10px;
+    transition: 0.2s;
+}
+
+.boton-agregar:hover {
+    background: #1d628d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px #2878a830;
+}
+
+/* TARJETAS DE ACTIVIDADES */
+
+.actividad {
+    background: #f8fafc;
+    padding: 17px;
+    border: 1px solid #e9edf2;
+    border-left: 5px solid #2878a8;
+    border-radius: 9px;
+    margin-bottom: 13px;
+    transition: 0.2s;
+}
+
+.actividad:hover {
+    box-shadow: 0 4px 12px #172b4d10;
+}
+
+.actividad h4 {
+    color: #263449;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.actividad p {
+    color: #718096;
+    font-size: 13px;
+    margin: 6px 0;
+    line-height: 1.5;
+}
+
+/* HORARIOS */
+
+.hora-actividad {
+    display: inline-block;
+    background: #e5f0f8;
+    color: #22688f;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 5px 0 9px;
+}
+
+/* COLORES POR CATEGORÍA */
+
+.actividad.estudio {
+    border-left-color: #8565c5;
+}
+
+.actividad.trabajo {
+    border-left-color: #2878c7;
+}
+
+.actividad.personal {
+    border-left-color: #d66b91;
+}
+
+.actividad.ejercicio {
+    border-left-color: #19a783;
+}
+
+.actividad.otros {
+    border-left-color: #df9639;
+}
+
+/* ACTIVIDADES COMPLETADAS */
+
+.actividad.completada {
+    opacity: 0.65;
+    border-left-color: #19a783;
+}
+
+.actividad.completada h4 {
+    text-decoration: line-through;
+}
+
+/* BOTONES DE ACCIÓN */
+
+.acciones {
+    display: flex;
+    gap: 9px;
+    margin-top: 13px;
+}
+
+.acciones button {
+    padding: 9px 13px;
+    border-radius: 7px;
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-completar {
+    background: #dff4ec;
+    color: #14835e;
+}
+
+.btn-completar:hover {
+    background: #c7ebdc;
+}
+
+.btn-eliminar {
+    background: #fce8e8;
+    color: #bd4545;
+}
+
+.btn-eliminar:hover {
+    background: #f8d5d5;
+}
+
+/* MENSAJE VACÍO */
+
+.mensaje-vacio {
+    color: #8996a8;
+    background: #f7f9fc;
+    padding: 18px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    text-align: center;
+    padding: 28px;
+    color: #8996a8;
+    font-size: 13px;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 900px) {
+    .panel {
+        grid-template-columns: 1fr;
+    }
+
+    .resumen {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .encabezado {
+        padding: 20px;
+    }
+
+    .encabezado h1 {
+        font-size: 21px;
+    }
+
+    .encabezado p {
+        font-size: 12px;
+    }
+
+    .contenedor {
+        width: 95%;
+        margin: 18px auto;
+    }
+
+    .resumen {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .calendario,
+    .actividades {
+        padding: 15px;
+    }
+
+    .dia {
+        min-height: 48px;
+        font-size: 13px;
+    }
+
+    .dias-semana,
+    .dias-calendario {
+        gap: 4px;
+    }
+}
+
+/* PERSONALIZACIÓN DE COLORES */
+
+.encabezado {
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.personalizar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #ffffff18;
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+
+.personalizar label {
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.personalizar input[type="color"] {
+    width: 38px;
+    height: 35px;
+    padding: 3px;
+    border: 2px solid white;
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+}
+
+/* =================================
+   PERSONALIZACIÓN AVANZADA
+================================= */
+
+.personalizar-extra {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    background: #ffffff18;
+    border-radius: 10px;
+}
+
+.personalizar-extra label {
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.personalizar-extra input[type="color"] {
+    width: 40px;
+    height: 35px;
+    padding: 3px;
+    border: 2px solid white;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.personalizar-extra select {
+    width: auto;
+    min-width: 115px;
+    padding: 9px;
+    border-radius: 7px;
+    border: none;
+    background: white;
+    color: #263449;
+    font-size: 12px;
+}
+
+/* COLOR DE LAS LETRAS */
+
+body {
+    color: var(--color-letras, #263449);
+}
+
+.actividades h2,
+.actividades h3,
+.calendario-cabecera h2,
+.tarjeta p,
+.actividad h4,
+form label {
+    color: var(--color-letras, #263449);
+}
+
+/* ESTILO CLÁSICO */
+
+.calendario.estilo-clasico .dia {
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+
+/* ESTILO REDONDEADO */
+
+.calendario.estilo-redondeado .dia {
+    border-radius: 18px;
+    background: #edf2ff;
+    border: 1px solid transparent;
+}
+
+.calendario.estilo-redondeado .dia.seleccionado {
+    border: 2px solid #2878a8;
+    background: #dceaff;
+}
+
+/* ESTILO MINIMALISTA */
+
+.calendario.estilo-minimalista .dia {
+    background: transparent;
+    border-radius: 3px;
+    border-bottom: 2px solid #e5eaf0;
+}
+
+.calendario.estilo-minimalista .dia:hover {
+    background: #edf2f7;
+}
+
+.calendario.estilo-minimalista .dia.seleccionado {
+    background: #e5eff8;
+    border: 2px solid #2878a8;
+}
+
+/* ESTILO MODERNO */
+
+.calendario.estilo-moderno .dia {
+    background: #edf3fa;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px #172b4d0b;
+}
+
+.calendario.estilo-moderno .dia.seleccionado {
+    background: #2878a8;
+    color: white;
+    border: 2px solid #1c5d84;
+}
+
+.calendario.estilo-moderno .dia.seleccionado small {
+    color: white;
+}
+
+/* TAMAÑOS DEL CALENDARIO */
+
+.calendario.tamano-grande .dia {
+    min-height: 85px;
+    padding-top: 18px;
+    font-size: 16px;
+}
+
+.calendario.tamano-compacto .dia {
+    min-height: 43px;
+    padding: 7px 2px;
+    font-size: 12px;
+}
+
+.calendario.tamano-compacto .dia small {
+    font-size: 9px;
+}
+
+/* =====================================
+   MODOS DE CALENDARIO
+===================================== */
+
+/* MODO CLÁSICO */
+.calendario.modo-clasico .dias-calendario {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.calendario.modo-clasico .dia {
+    min-height: 65px;
+    border-radius: 9px;
+}
+
+/* MODO CIRCULAR */
+.calendario.modo-circular .dias-calendario {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    justify-items: center;
+}
+
+.calendario.modo-circular .dia {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+    padding: 5px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendario.modo-circular .dia small {
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+.calendario.modo-circular .dia.vacio {
+    visibility: hidden;
+}
+
+/* MODO LISTA */
+.calendario.modo-lista .dias-semana {
+    display: none;
+}
+
+.calendario.modo-lista .dias-calendario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 520px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.calendario.modo-lista .dia.vacio {
+    display: none;
+}
+
+.calendario.modo-lista .dia {
+    width: 100%;
+    min-height: 48px;
+    aspect-ratio: auto;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    text-align: left;
+}
+
+.calendario.modo-lista .dia small {
+    margin: 0 0 0 10px;
+    font-size: 11px;
+}
+
+/* ENCABEZADO PERSONALIZABLE */
+.encabezado {
+    transition: background-color 0.25s;
+}
+
+/* AJUSTES PARA PANTALLAS PEQUEÑAS */
+@media (max-width: 600px) {
+    .calendario.modo-circular .dias-calendario {
+        gap: 5px;
+    }
+
+    .calendario.modo-circular .dia {
+        font-size: 11px;
+    }
+}
